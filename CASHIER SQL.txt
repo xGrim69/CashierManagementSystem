@@ -1,0 +1,181 @@
+--TABLE OF STUDENTS
+CREATE TABLE student(
+    student_no  VARCHAR(10) NOT NULL,
+    lastname    VARCHAR(50) NOT NULL,
+    firstname   VARCHAR(50) NOT NULL,
+    email       VARCHAR(100),
+    gender      VARCHAR(1) NOT NULL,
+    course_code VARCHAR(10) NOT NULL,
+    status      VARCHAR(9) DEFAULT 'REGULAR',
+    CONSTRAINT  student_no_pk    PRIMARY KEY(student_no)
+);
+
+--TABLE OF COURSES
+CREATE TABLE course(
+    course_code     VARCHAR(10) NOT NULL,
+    description     VARCHAR(100) NOT NULL,
+    college_code    VARCHAR(10) NOT NULL,
+    status          VARCHAR(8) DEFAULT 'ACTIVE',
+    CONSTRAINT  course_code_pk      PRIMARY KEY(course_code)
+);
+
+--TABLE OF COLLEGES
+CREATE TABLE college(
+    college_code    VARCHAR(10) NOT NULL,
+    description     VARCHAR(100) NOT NULL,
+    status          VARCHAR(8)  DEFAULT 'ACTIVE',
+    CONSTRAINT college_code_pk      PRIMARY KEY(college_code)
+);
+
+--TABLE OF FEES
+CREATE TABLE fee(
+    fee_type    VARCHAR(10) NOT NULL,
+    description     VARCHAR(50) NOT NULL,
+    status          VARCHAR(8)  DEFAULT 'ACTIVE',
+    CONSTRAINT fee_type_pk      PRIMARY KEY(fee_type)
+);
+
+--TABLE OF PAYMENT HEADERS
+CREATE TABLE payment_header(
+    student_no  VARCHAR(10) NOT NULL,
+    date_paid   VARCHAR(19),
+    or_no       VARCHAR(14) NOT NULL,
+    amount_paid DECIMAL(6,2) DEFAULT 0.00,
+    status      VARCHAR(14)  DEFAULT 'NOT PAID',
+    CONSTRAINT  or_no_pk    PRIMARY KEY(or_no)
+);
+
+--TABLE OF PAYMENT DETAILS
+CREATE TABLE payment_details(
+    or_no       VARCHAR(14) NOT NULL,
+    fee_type    VARCHAR(10) NOT NULL,
+    qty         INT         DEFAULT 1,
+    CONSTRAINT payment_details_pk   PRIMARY KEY(or_no,fee_type,qty)
+);
+
+--MAKING STUDENT's COURSES DEPENDENT IN THE CONTENT OF THE COURSE TABLE
+ALTER TABLE student
+  ADD CONSTRAINT course_code_fk   FOREIGN KEY(course_code)
+  REFERENCES course(course_code) ON DELETE CASCADE;
+
+--MAKING COURSE's COLLEGE DEPENDENT IN THE CONTENT OF THE COLLEGE TABLE
+ALTER TABLE course
+  ADD CONSTRAINT college_code_fk   FOREIGN KEY(college_code)
+  REFERENCES college(college_code) ON DELETE CASCADE;
+
+--MAKING PAYMENT HEADER'S STUDENT NUMBER LABEL DEPENDENT TO THE REGISTERED STUDENTS
+ALTER TABLE payment_header
+  ADD CONSTRAINT student_no_fk   FOREIGN KEY(student_no)
+  REFERENCES student(student_no) ON DELETE CASCADE;
+
+--MAKING PAYMENT DETAIL'S OFFICIAL RECEIPT NUMBER DEPENDENT TO THE REGISTERED OFFICIAL RECEIPTS
+ALTER TABLE payment_details
+  ADD CONSTRAINT or_no_fk   FOREIGN KEY(or_no)
+  REFERENCES payment_header(or_no) ON DELETE CASCADE;
+
+--MAKING PAYMENT DETAIL'S FEE LABEL DEPENDENT IN THE AVAILABLE FEES
+ALTER TABLE payment_details
+  ADD CONSTRAINT fee_type_fk   FOREIGN KEY(fee_type)
+  REFERENCES fee(fee_type) ON DELETE CASCADE;
+
+--INSERTING AVAILABLE COLLEGES
+INSERT INTO college(college_code,description) VALUES('CAUP','College of Architecture and Urban Planning');
+INSERT INTO college(college_code,description) VALUES('CED','College of Education');
+INSERT INTO college(college_code,description) VALUES('CET','College of Engineering and Technology');
+INSERT INTO college(college_code,description) VALUES('CHASS','College of Humanities, Arts and Social Sciences');
+INSERT INTO college(college_code,description) VALUES('CN','College of Nursing');
+INSERT INTO college(college_code,description) VALUES('CPT','College of Physical Therapy');
+INSERT INTO college(college_code,description) VALUES('CS','College of Science');
+INSERT INTO college(college_code,description) VALUES('BS','Business School');
+
+--INSERTING AVAILABLE COURSES
+INSERT INTO course(college_code,course_code,description) VALUES('CAUP','BS Arch','Bachelor of Science in Architecture');
+INSERT INTO course(college_code,course_code,description) VALUES('CED','BEEd','Bachelor of Elementary Education');
+INSERT INTO course(college_code,course_code,description) VALUES('CED','BECEd','Bachelor of Early Childhood Education');
+INSERT INTO course(college_code,course_code,description) VALUES('CED','BSNEd','Bachelor of Special Needs Education');
+INSERT INTO course(college_code,course_code,description) VALUES('CED','BSEd-Eng','Bachelor of Secondary Education major in English');
+INSERT INTO course(college_code,course_code,description) VALUES('CED','BSEd-Fil','Bachelor of Secondary Education major in Filipino');
+INSERT INTO course(college_code,course_code,description) VALUES('CED','BSEd-Math','Bachelor of Secondary Education major in Mathematics');
+INSERT INTO course(college_code,course_code,description) VALUES('CED','BSEd-Sci','Bachelor of Secondary Education major in Sciences');
+INSERT INTO course(college_code,course_code,description) VALUES('CED','BSEd-SS','Bachelor of Secondary Education major in Social Studies');
+INSERT INTO course(college_code,course_code,description) VALUES('CED','BPE','Bachelor of Physical Education');
+INSERT INTO course(college_code,course_code,description) VALUES('CET','BSCHE','Bachelor of Science in Chemical Engineering');
+INSERT INTO course(college_code,course_code,description) VALUES('CET','BSCE','Bachelor of Science in Civil Engineering');
+INSERT INTO course(college_code,course_code,description) VALUES('CET','BS CpE','Bachelor of Science in Computer Engineering');
+INSERT INTO course(college_code,course_code,description) VALUES('CET','BSCS','Bachelor of Science in Computer Science');
+INSERT INTO course(college_code,course_code,description) VALUES('CET','BSEE','Bachelor of Science in Electrical Engineering');
+INSERT INTO course(college_code,course_code,description) VALUES('CET','BS ECE','Bachelor of Science in Electronics Engineering');
+INSERT INTO course(college_code,course_code,description) VALUES('CET','BSIT','Bachelor of Science in Information Technology');
+INSERT INTO course(college_code,course_code,description) VALUES('CET','BSMFGE','Bachelor of Science in Manufacturing Engineering');
+INSERT INTO course(college_code,course_code,description) VALUES('CET','BSME','Bachelor of Science in Mechanical Engineering');
+INSERT INTO course(college_code,course_code,description) VALUES('CHASS','BAC','Bachelor of Arts in Communication');
+INSERT INTO course(college_code,course_code,description) VALUES('CHASS','BAC-PR','Bachelor of Arts in Communication Major in Public Relations');
+INSERT INTO course(college_code,course_code,description) VALUES('CHASS','BAPR','Bachelor of Arts in Public Relations');
+INSERT INTO course(college_code,course_code,description) VALUES('CHASS','BS SW','Bachelor of Science in Social Work');
+INSERT INTO course(college_code,course_code,description) VALUES('CN','BSN','Bachelor of Science in Nursing');
+INSERT INTO course(college_code,course_code,description) VALUES('CPT','BSPT','Bachelor of Science in Physical Therapy');
+INSERT INTO course(college_code,course_code,description) VALUES('CS','BS Bio','Bachelor of Science in Biology');
+INSERT INTO course(college_code,course_code,description) VALUES('CS','BS Chem','Bachelor of Science in Chemistry');
+INSERT INTO course(college_code,course_code,description) VALUES('CS','BS Math','Bachelor of Science in Mathematics');
+INSERT INTO course(college_code,course_code,description) VALUES('CS','BS PSY','Bachelor of Science in Psychology');
+INSERT INTO course(college_code,course_code,description) VALUES('BS','BS ACCTG','Bachelor of Science in Accountancy');
+INSERT INTO course(college_code,course_code,description) VALUES('BS','BSBA BE','Bachelor of Science in Business Administration Major in Business Economics');
+INSERT INTO course(college_code,course_code,description) VALUES('BS','BSBA FM','Bachelor of Science in Business Administration Major in Financial Management');
+INSERT INTO course(college_code,course_code,description) VALUES('BS','BSBA HRM','Bachelor of Science in Business Administration Major in Human Resource Management');
+INSERT INTO course(college_code,course_code,description) VALUES('BS','BSBA MM','Bachelor of Science in Business Administration Major in Marketing Management');
+INSERT INTO course(college_code,course_code,description) VALUES('BS','BSBA OM','Bachelor of Science in Business Administration Major in Operations Management');
+INSERT INTO course(college_code,course_code,description) VALUES('BS','BS ENTRE','Bachelor of Science in Entrepreneurship');
+INSERT INTO course(college_code,course_code,description) VALUES('BS','BSHM','Bachelor of Science In Hospitality Management');
+INSERT INTO course(college_code,course_code,description) VALUES('BS','BS REM','Bachelor of Science in Real Estate Management');
+INSERT INTO course(college_code,course_code,description) VALUES('BS','BSTM','Bachelor of Science in Tourism Management');
+
+--INSERTING AVAILABLE FEES
+INSERT INTO fee(fee_type,description) VALUES ('TUI-TFT', 'Tuition Fee');
+INSERT INTO fee(fee_type,description) VALUES ('MSC-CAF', 'Cultural Activity');
+INSERT INTO fee(fee_type,description) VALUES ('MSC-LBR', 'Library Fee');
+INSERT INTO fee(fee_type,description) VALUES ('MSC-MDF', 'Medical/Dental Fee');
+INSERT INTO fee(fee_type,description) VALUES ('MSC-GDF', 'Guidance Fee');
+INSERT INTO fee(fee_type,description) VALUES ('MSC-AFP', 'Athletic Fee with PE');
+INSERT INTO fee(fee_type,description) VALUES ('MSC-SWF', 'Student Welfare');
+INSERT INTO fee(fee_type,description) VALUES ('MSC-RGF', 'Registration Fee');
+INSERT INTO fee(fee_type,description) VALUES ('LBT-HTF', 'Hands-On/Thesis');
+INSERT INTO fee(fee_type,description) VALUES ('OTH-DFF', 'Development Fund');
+INSERT INTO fee(fee_type,description) VALUES ('OTH-APF', 'Ang Pamantasan Fee');
+INSERT INTO fee(fee_type,description) VALUES ('OTH-SSC', 'Supreme Student Council');
+
+--A VIEW TO SUMMARIZE INFORMATION ABOUT THE STUDENT
+CREATE VIEW vwStudentInfo AS
+     SELECT s.student_no AS "STUDENT NUMBER"
+           ,s.lastname AS "LAST NAME"
+           ,s.firstname AS "FIRST NAME"
+           ,co.description AS "COURSE"
+           ,cl.description AS "COLLEGE"
+           ,s.status AS "STATUS"
+ FROM student s
+INNER JOIN course co
+        ON s.course_code = co.course_code
+INNER JOIN college cl
+        ON co.college_code = cl.college_code;
+
+--A VIEW TO SUMMARIZE PAYMENT INFORMATION OF A TRANSACTION
+CREATE VIEW vwPaymentInfo AS
+     SELECT s.student_no AS "STUDENT NUMBER"
+           ,ph.or_no AS "OR NO."
+           ,CASE WHEN SUBSTR(f.fee_type, 1, 3) = 'TUI' THEN 'Tuition'
+                 WHEN SUBSTR(f.fee_type, 1, 3) = 'MSC' THEN 'Miscellaneous'
+                 WHEN SUBSTR(f.fee_type, 1, 3) = 'LBT' THEN 'Laboratory'
+                 WHEN SUBSTR(f.fee_type, 1, 3) = 'OTH' THEN 'Other'
+            ELSE 'Invalid Fee'
+            END "FEE TYPE"
+           ,f.description AS "FEE DESCRIPTION"
+           ,pd.qty AS "QUANTITY"
+           ,ph.amount_paid AS "AMOUNT PAID"
+           ,ph.date_paid AS "DATE PAID"
+           ,ph.status AS "STATUS"
+  FROM student s
+ INNER JOIN payment_header ph
+         ON s.student_no = ph.student_no
+ INNER JOIN payment_details pd
+         ON ph.or_no = pd.or_no
+ INNER JOIN fee f
+         ON f.fee_type = pd.fee_type;
